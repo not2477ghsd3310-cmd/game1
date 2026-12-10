@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Island Survivor 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <section id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill">ด่าน <b id="level">1</b>/50</div>
+        <div class="pill">คะแนน <b id="score">0</b></div>
+        <div class="pill">เหรียญ <b id="coins">0</b> 🪙</div>
+        <div class="pill">สถิติสูงสุด <b id="best">0</b></div>
+      </div>
+      <div class="hud-right">
+        <div class="health-wrap"><span>พลังชีวิต</span><div class="health"><i id="health-bar"></i></div></div>
+        <div class="pill">ศัตรู <b id="remaining">0</b></div>
+      </div>
+    </section>
+
+    <section id="menu" class="panel">
+      <div class="eyebrow">3D MOBILE SURVIVAL</div>
+      <h1>ISLAND<br><span>SURVIVOR</span></h1>
+      <p>เอาชีวิตรอดให้ครบ 50 ด่าน บนเกาะลึกลับ</p>
+      <div class="menu-grid">
+        <button id="play-btn" class="primary">เริ่มเกม</button>
+        <button id="custom-btn" class="secondary">แต่งตัวละคร</button>
+      </div>
+      <div class="small-note">แนะนำให้เล่นแนวนอน • ใช้จอยสติ๊กซ้ายเพื่อเคลื่อนที่</div>
+    </section>
+
+    <section id="custom" class="panel hidden">
+      <h2>แต่งตัวละคร</h2>
+      <div class="custom-layout">
+        <div class="preview" id="preview"><div class="preview-person"><i></i><b></b></div></div>
+        <div class="options">
+          <label>อาชีพ
+            <select id="class-type"><option value="rogue">นักดาบเงา</option><option value="mage">จอมเวทเพลิง</option><option value="knight">อัศวินน้ำแข็ง</option><option value="engineer">วิศวกร</option><option value="ranger">พรานป่า</option><option value="assassin">นักลอบเร้น</option></select>
+          </label>
+          <label>รูปแบบตัวละคร
+            <select id="body-type"><option value="male">ชาย</option><option value="female">หญิง</option></select>
+          </label>
+          <label>สีเสื้อ <input id="shirt-color" type="color" value="#27b6a5"></label>
+          <label>สีผม <input id="hair-color" type="color" value="#34251f"></label>
+          <label>ทรงผม
+            <select id="hair-style"><option value="short">สั้น</option><option value="spiky">ตั้ง</option><option value="long">ยาว</option><option value="curly">หยิก</option></select>
+          </label>
+          <label>อาวุธแฟนตาซี
+            <select id="weapon"><option value="orb">ลูกแก้วพลังงาน</option><option value="boomerang">บูมเมอแรงพลัง</option><option value="staff">คทาสายฟ้า</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="menu-grid"><button id="save-custom" class="primary">บันทึก</button><button id="back-menu" class="secondary">กลับ</button></div>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <h2 id="result-title">จบเกม</h2>
+      <p id="result-text"></p>
+      <div class="menu-grid"><button id="retry-btn" class="primary">เล่นอีกครั้ง</button><button id="home-btn" class="secondary">หน้าหลัก</button></div>
+    </section>
+
+    <div id="controls" class="hidden">
+      <div id="joystick"><div id="stick"></div></div>
+      <button id="attack" aria-label="โจมตี">✦</button>
+      <button id="upgrade-btn" aria-label="อัปเกรด">⬆</button>
+      <button id="pause" aria-label="พักเกม">Ⅱ</button>
+    </div>
+    <div id="rotate-hint" class="hidden">กรุณาหมุนหน้าจอเป็นแนวนอนเพื่อเล่นเกม</div>
+    <section id="upgrade-panel" class="panel hidden">
+      <h2>⚒️ ศูนย์อัปเกรด</h2>
+      <p>ใช้เหรียญที่เก็บได้เพื่อเพิ่มพลังตัวละคร</p>
+      <div class="upgrade-list">
+        <button class="upgrade-item" data-upgrade="damage">⚔️ พลังโจมตี <b id="damage-level">0</b><small id="damage-cost">ราคา 30 🪙</small></button>
+        <button class="upgrade-item" data-upgrade="health">❤️ พลังชีวิตสูงสุด <b id="health-level">0</b><small id="health-cost">ราคา 25 🪙</small></button>
+        <button class="upgrade-item" data-upgrade="speed">👟 ความเร็ว <b id="speed-level">0</b><small id="speed-cost">ราคา 25 🪙</small></button>
+        <button class="upgrade-item" data-upgrade="rate">✨ ความเร็วโจมตี <b id="rate-level">0</b><small id="rate-cost">ราคา 35 🪙</small></button>
+      </div>
+      <div class="menu-grid"><button id="close-upgrades" class="secondary">กลับเข้าเกม</button></div>
+    </section>
+    <div id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
